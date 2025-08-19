@@ -61,6 +61,10 @@
               <span class="order-time">{{ formatTime(order.createdAt) }}</span>
             </div>
             
+            <div class="order-customer" v-if="order.name">
+              <strong>Customer:</strong> {{ order.name }}
+            </div>
+            
             <div class="order-status">
               Status: <span :class="`status-${order.status}`">{{ order.status }}</span>
             </div>
@@ -342,6 +346,15 @@ h1 {
 .order-time {
   font-size: 14px;
   color: #666;
+}
+
+.order-customer {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: #e3f2fd;
+  border-radius: 6px;
+  color: #1976d2;
+  font-size: 15px;
 }
 
 .order-status {

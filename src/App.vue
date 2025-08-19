@@ -1,7 +1,30 @@
-<template>
+App-<template>
   <div id="app">
+    <!-- Name Input Modal -->
+    <div v-if="!userName" class="modal-overlay">
+      <div class="modal">
+        <h2>Welcome! Please enter your name</h2>
+        <input 
+          v-model="tempUserName"
+          type="text"
+          placeholder="Enter your name..."
+          class="name-input"
+          @keyup.enter="setUserName"
+          autofocus
+        >
+        <button 
+          @click="setUserName" 
+          class="name-submit-btn"
+          :disabled="!tempUserName.trim()"
+        >
+          Continue
+        </button>
+      </div>
+    </div>
+
     <header>
       <h1>Open Bar - Cocktail Orders</h1>
+      <p v-if="userName" class="user-greeting">Ordering for: {{ userName }}</p>
     </header>
     
     <main>
@@ -78,6 +101,8 @@ export default {
     const selectedCocktails = ref({}) // {cocktailId: quantity}
     const submitting = ref(false)
     const failedImages = ref(new Set())
+    const userName = ref('')
+    const tempUserName = ref('')
 
     const filteredCocktails = computed(() => {
       if (!searchQuery.value) return cocktails
@@ -148,6 +173,12 @@ export default {
       e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150"%3E%3Crect width="200" height="150" fill="%23f0f0f0"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" dy=".3em" fill="%23999" font-family="sans-serif" font-size="14"%3ECocktail%3C/text%3E%3C/svg%3E'
     }
 
+    const setUserName = () => {
+      if (tempUserName.value.trim()) {
+        userName.value = tempUserName.value.trim()
+      }
+    }
+
     const submitOrder = async () => {
       if (Object.keys(selectedCocktails.value).length === 0) return
       
@@ -160,6 +191,7 @@ export default {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
+            name: userName.value,
             cocktails: selectedCocktails.value
           })
         })
@@ -183,6 +215,8 @@ export default {
       filteredCocktails,
       submitting,
       failedImages,
+      userName,
+      tempUserName,
       isSelected,
       addCocktail,
       incrementCocktail,
@@ -193,6 +227,7 @@ export default {
       getCocktailName,
       getCocktailImage,
       handleImageError,
+      setUserName,
       submitOrder
     }
   }
@@ -275,9 +310,12 @@ h1 {
 }
 
 .cocktail-image img {
-  width: 100%;
+  width: auto;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  max-width: 100%;
+  margin: 0 auto;
+  display: block;
 }
 
 .cocktail-card:hover {
@@ -427,5 +465,76 @@ h1 {
   border: 1px solid #ddd;
   border-radius: 4px;
   font-size: 14px;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.modal h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+}
+
+.name-input {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  transition: border-color 0.3s;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.name-submit-btn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s;
+}
+
+.name-submit-btn:hover:not(:disabled) {
+  background: #45a049;
+}
+
+.name-submit-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.user-greeting {
+  color: #666;
+  font-size: 1.1em;
+  margin-top: 10px;
 }
 </style>

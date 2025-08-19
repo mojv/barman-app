@@ -3,7 +3,7 @@ import { cocktails } from '../../src/cocktails.js';
 export async function onRequestPost({ request, env }) {
   try {
     const body = await request.json();
-    const { cocktails: cocktailData } = body;
+    const { cocktails: cocktailData, name } = body;
 
     if (!cocktailData || typeof cocktailData !== 'object' || Object.keys(cocktailData).length === 0) {
       return new Response(JSON.stringify({ error: 'Invalid order data' }), {
@@ -12,9 +12,17 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
+    if (!name || typeof name !== 'string' || name.trim().length === 0) {
+      return new Response(JSON.stringify({ error: 'Customer name is required' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
     const orderId = generateOrderId();
     const order = {
       id: orderId,
+      name: name.trim(),
       cocktails: cocktailData, // Now stores {cocktailId: quantity}
       status: 'pending',
       createdAt: new Date().toISOString(),
