@@ -1,0 +1,11 @@
+name = "barman-worker"
+compatibility_date = "2023-12-01"
+pages_build_output_dir = "dist"
+
+[vars]
+ADMIN_PASSWORD = "admin123"
+
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "c521fe42fc73436a8140222114d6385b"
+preview_id = "4abc9f58c4d843e7adeaaf004aead60b"

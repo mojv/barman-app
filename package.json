@@ -1,0 +1,19 @@
+{
+  "name": "barman-app",
+  "version": "1.0.0",
+  "description": "Cocktail ordering app for open bar",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "dev:worker": "wrangler pages dev --proxy 5173 -- npm run dev"
+  },
+  "dependencies": {
+    "vue": "^3.3.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.2.3",
+    "vite": "^4.4.5"
+  }
+}
