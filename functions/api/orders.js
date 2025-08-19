@@ -89,7 +89,7 @@ export async function onRequestGet({ request, env }) {
       })
     );
 
-    orders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    orders.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
 
     return new Response(JSON.stringify(orders), {
       headers: { 'Content-Type': 'application/json' },
