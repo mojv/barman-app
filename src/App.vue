@@ -25,6 +25,18 @@ App-<template>
     <header>
       <h1>Open Bar - Cocktail Orders</h1>
       <p v-if="userName" class="user-greeting">Ordering for: {{ userName }}</p>
+      <div 
+        v-if="totalItems > 0" 
+        class="cart-icon"
+        @click="scrollToOrder"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 22C9.55228 22 10 21.5523 10 21C10 20.4477 9.55228 20 9 20C8.44772 20 8 20.4477 8 21C8 21.5523 8.44772 22 9 22Z" fill="currentColor"/>
+          <path d="M20 22C20.5523 22 21 21.5523 21 21C21 20.4477 20.5523 20 20 20C19.4477 20 19 20.4477 19 21C19 21.5523 19.4477 22 20 22Z" fill="currentColor"/>
+          <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="cart-count">{{ totalItems }}</span>
+      </div>
     </header>
     
     <main>
@@ -115,6 +127,10 @@ export default {
       )
     })
 
+    const totalItems = computed(() => {
+      return Object.values(selectedCocktails.value).reduce((sum, qty) => sum + qty, 0)
+    })
+
     const isSelected = (id) => id in selectedCocktails.value
 
     const addCocktail = (id) => {
@@ -179,6 +195,13 @@ export default {
       }
     }
 
+    const scrollToOrder = () => {
+      const orderSection = document.querySelector('.order-section')
+      if (orderSection) {
+        orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }
+
     const submitOrder = async () => {
       if (Object.keys(selectedCocktails.value).length === 0) return
       
@@ -217,6 +240,7 @@ export default {
       failedImages,
       userName,
       tempUserName,
+      totalItems,
       isSelected,
       addCocktail,
       incrementCocktail,
@@ -228,6 +252,7 @@ export default {
       getCocktailImage,
       handleImageError,
       setUserName,
+      scrollToOrder,
       submitOrder
     }
   }
@@ -256,6 +281,7 @@ body {
 header {
   text-align: center;
   margin-bottom: 30px;
+  position: relative;
 }
 
 h1 {
@@ -445,17 +471,60 @@ h1 {
   justify-content: space-between;
   align-items: center;
   width: 100%;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .item-name {
   flex: 1;
   text-align: left;
+  min-width: 150px;
 }
 
 .item-controls {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .order-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .item-name {
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  
+  .item-controls {
+    justify-content: space-between;
+  }
+  
+  .cart-icon {
+    bottom: 20px;
+    top: auto;
+    right: 20px;
+  }
+  
+  .order-section {
+    padding: 20px;
+  }
+  
+  .cocktail-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+  }
+  
+  h1 {
+    font-size: 1.8em;
+  }
+  
+  .modal {
+    padding: 20px;
+  }
 }
 
 .qty-input {
@@ -536,5 +605,45 @@ h1 {
   color: #666;
   font-size: 1.1em;
   margin-top: 10px;
+}
+
+.cart-icon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #4CAF50;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s;
+  z-index: 999;
+  height: 41px;
+}
+
+.cart-icon:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.cart-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.cart-count {
+  background: white;
+  color: #4CAF50;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  min-width: 24px;
+  text-align: center;
 }
 </style>

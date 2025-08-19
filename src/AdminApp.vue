@@ -460,4 +460,94 @@ h1 {
   background: #f0f0f0;
   border-radius: 8px;
 }
+
+@media (max-width: 768px) {
+  #admin-app {
+    padding: 10px;
+  }
+  
+  h1 {
+    font-size: 1.8em;
+  }
+  
+  .filters {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .filter-btn, .refresh-btn {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+  
+  .orders-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .order-card {
+    padding: 15px;
+  }
+  
+  .order-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .order-header h3 {
+    font-size: 1.1em;
+  }
+  
+  .order-time {
+    font-size: 12px;
+  }
+  
+  .cocktails-list {
+    padding: 12px;
+  }
+  
+  .cocktail-header h5 {
+    font-size: 0.95em;
+  }
+  
+  .ingredients {
+    padding-left: 10px;
+  }
+  
+  .ingredients li {
+    font-size: 12px;
+  }
+  
+  .complete-btn {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .login-section {
+    padding: 20px;
+    margin: 0 10px;
+  }
+  
+  .login-section h2 {
+    font-size: 1.5em;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-header h3 {
+    font-size: 1em;
+  }
+  
+  .cocktail-quantity {
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+  
+  .order-customer {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+}
 </style>
